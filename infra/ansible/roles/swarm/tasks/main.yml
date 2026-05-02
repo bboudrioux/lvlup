@@ -1,0 +1,57 @@
+---
+- name: Check if swarm is already initialized
+  command: docker info --format "{{ '{{' }}.Swarm.LocalNodeState{{ '}}' }}"
+  register: swarm_state
+  changed_when: false
+
+- name: Initialize Docker Swarm
+  command: docker swarm init
+  when: swarm_state.stdout != "active"
+
+- name: Create db_password secret
+  shell: |
+    echo "{{ db_password }}" | docker secret create db_password - 2>/dev/null || true
+  no_log: true
+
+- name: Create jwt_private_key secret
+  shell: |
+    base64 -d <<< "{{ jwt_private_key_b64 }}" | docker secret create jwt_private_key - 2>/dev/null || true
+  no_log: true
+
+- name: Create jwt_public_key secret
+  shell: |
+    base64 -d <<< "{{ jwt_public_key_b64 }}" | docker secret create jwt_public_key - 2>/dev/null || true
+  no_log: true
+
+- name: Create groq_api_key secret
+  shell: |
+    echo "{{ groq_api_key }}" | docker secret create groq_api_key - 2>/dev/null || true
+  no_log: true
+
+- name: Create nextauth_secret secret
+  shell: |
+    echo "{{ nextauth_secret }}" | docker secret create nextauth_secret - 2>/dev/null || true
+  no_log: true
+
+- name: Ensure /opt/lvlup directory exists
+  file:
+    path: /opt/lvlup
+    state: directory
+    mode: "0755"
+
+- name: Copy docker-compose.prod.yml to VPS
+  copy:
+    src: "{{ playbook_dir }}/../../docker-compose.prod.yml"
+    dest: /opt/lvlup/docker-compose.prod.yml
+    mode: "0644"
+
+- name: Deploy lvlup stack
+  environment:
+    GITHUB_USER: "{{ github_user }}"
+    DOMAIN: "{{ domain }}"
+    SERVER_TAG: "{{ server_tag }}"
+    CLIENT_TAG: "{{ client_tag }}"
+  command: >
+    docker stack deploy
+    -c /opt/lvlup/docker-compose.prod.yml
+    lvlup

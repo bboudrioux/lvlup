@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lvlup
+      POSTGRES_PASSWORD: lvlup
+      POSTGRES_DB: lvlup
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lvlup"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: ./server
+      target: builder
+    command: npm run dev
+    working_dir: /app
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://lvlup:lvlup@db:5432/lvlup
+      JWT_PRIVATE_KEY_BASE64: ${JWT_PRIVATE_KEY_BASE64}
+      JWT_PUBLIC_KEY_BASE64: ${JWT_PUBLIC_KEY_BASE64}
+      APP_GROQ: ${APP_GROQ}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - lvlup-network
+
+  client:
+    build:
+      context: ./client
+      target: deps
+    command: npm run dev
+    working_dir: /app
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    environment:
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      API_URL: http://server:3001
+      NEXT_PUBLIC_API_URL: http://server:3001
+    depends_on:
+      - server
+    networks:
+      - lvlup-network
+
+volumes:
+  pgdata:
+
+networks:
+  lvlup-network:
+    driver: bridge

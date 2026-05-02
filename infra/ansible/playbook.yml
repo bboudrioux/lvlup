@@ -1,0 +1,30 @@
+---
+- name: Deploy lvlup to VPS
+  hosts: swarm_manager
+  become: true
+  vars_files:
+    - vars/main.yml
+
+  vars_prompt:
+    - name: db_password
+      prompt: "Database password"
+      private: true
+    - name: jwt_private_key_b64
+      prompt: "JWT private key (base64)"
+      private: true
+    - name: jwt_public_key_b64
+      prompt: "JWT public key (base64)"
+      private: true
+    - name: groq_api_key
+      prompt: "Groq API key"
+      private: true
+    - name: nextauth_secret
+      prompt: "NextAuth secret"
+      private: true
+
+  roles:
+    - common
+    - docker
+    - swarm
+    - nginx
+    - certbot

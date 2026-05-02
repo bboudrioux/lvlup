@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Level {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum TimeOfDay {
+  MORNING
+  AFTERNOON
+  EVENING
+}
+
+enum FeedbackGlobal {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum FeedbackDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum FeedbackAfter {
+  TIRED
+  GOOD
+  PERFECT
+}
+
+model User {
+  id        Int            @id @default(autoincrement())
+  email     String         @unique
+  password  String
+  name      String?
+  level     Level?
+  sports    UserHasSport[]
+  trainings Training[]
+  templates Template[]
+}
+
+model Sport {
+  id        Int            @id @default(autoincrement())
+  name      String         @unique
+  users     UserHasSport[]
+  trainings Training[]
+  templates Template[]
+}
+
+model UserHasSport {
+  userId  Int
+  sportId Int
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sport   Sport @relation(fields: [sportId], references: [id])
+
+  @@id([userId, sportId])
+}
+
+model Training {
+  id          Int        @id @default(autoincrement())
+  title       String
+  date        DateTime   @db.Date
+  duration    Int
+  details     String?
+  timeOfDay   TimeOfDay?
+  isCompleted Boolean    @default(false)
+  userId      Int
+  sportId     Int
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sport       Sport      @relation(fields: [sportId], references: [id])
+  feedback    Feedback?
+}
+
+model Template {
+  id       Int     @id @default(autoincrement())
+  title    String
+  duration Int?
+  details  String?
+  userId   Int
+  sportId  Int
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sport    Sport   @relation(fields: [sportId], references: [id])
+}
+
+model Feedback {
+  id           Int                @id @default(autoincrement())
+  duration     Int
+  global       FeedbackGlobal
+  difficulty   FeedbackDifficulty
+  after        FeedbackAfter
+  details      String?
+  trainingId   Int                @unique
+  training     Training           @relation(fields: [trainingId], references: [id], onDelete: Cascade)
+}
+
+model Tip {
+  id      Int    @id @default(autoincrement())
+  type    String
+  content String
+}

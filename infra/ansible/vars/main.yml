@@ -1,0 +1,5 @@
+domain: lvlup.example.com
+certbot_email: bboudrioux@gmail.com
+github_user: bboudrioux
+server_tag: latest
+client_tag: latest

@@ -31,7 +31,7 @@ export default function LoginPage() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle className="text-center text-[#F9B023]">lvlup</CardTitle>
+        <CardTitle className="text-center text-primary">lvlup</CardTitle>
         <p className="text-center text-sm text-gray-500">Connecte-toi à ton compte</p>
       </CardHeader>
       <CardContent>
@@ -50,7 +50,7 @@ export default function LoginPage() {
         </form>
         <p className="text-center text-sm mt-4 text-gray-500">
           Pas encore de compte ?{' '}
-          <Link href="/register" className="text-[#F9B023] hover:underline">S'inscrire</Link>
+          <Link href="/register" className="text-primary hover:underline">S'inscrire</Link>
         </p>
       </CardContent>
     </Card>

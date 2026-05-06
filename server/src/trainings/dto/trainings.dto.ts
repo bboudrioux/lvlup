@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
-import { IsDateString, IsEnum, IsInt, IsOptional, IsPositive, IsString } from 'class-validator';
+import { IsBoolean, IsDateString, IsEnum, IsInt, IsOptional, IsPositive, IsString } from 'class-validator';
 import { TimeOfDay } from '@prisma/client';
 
 export class CreateTrainingDto {
@@ -14,4 +14,8 @@ export class UpdateTrainingDto extends PartialType(CreateTrainingDto) {}
 export class IntervalDto {
   @ApiProperty() @IsDateString() firstDay: string;
   @ApiProperty() @IsDateString() lastDay: string;
+}
+
+export class CompleteTrainingDto {
+  @ApiProperty() @IsBoolean() isCompleted: boolean;
 }

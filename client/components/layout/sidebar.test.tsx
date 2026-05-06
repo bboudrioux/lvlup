@@ -20,6 +20,6 @@ describe('Sidebar', () => {
   it('highlights active route', () => {
     render(<Sidebar />);
     const journalLink = screen.getByTitle('Journal');
-    expect(journalLink).toHaveClass('text-[#F9B023]');
+    expect(journalLink).toHaveClass('text-primary');
   });
 });

@@ -39,7 +39,7 @@ export default function RegisterPage() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle className="text-center text-[#F9B023]">lvlup</CardTitle>
+        <CardTitle className="text-center text-primary">lvlup</CardTitle>
         <p className="text-center text-sm text-gray-500">Crée ton compte gratuitement</p>
       </CardHeader>
       <CardContent>
@@ -58,7 +58,7 @@ export default function RegisterPage() {
         </form>
         <p className="text-center text-sm mt-4 text-gray-500">
           Déjà un compte ?{' '}
-          <Link href="/login" className="text-[#F9B023] hover:underline">Se connecter</Link>
+          <Link href="/login" className="text-primary hover:underline">Se connecter</Link>
         </p>
       </CardContent>
     </Card>

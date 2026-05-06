@@ -12,12 +12,14 @@ const features = [
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-x-hidden">
       <Background />
-      <nav className="flex items-center justify-between px-6 py-4 border-b">
-        <span className="text-2xl font-bold text-[#F9B023]">lvlup</span>
-        <div className="flex items-center gap-3">
-          <Link href="/login" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#F9B023]">
+
+      {/* Navbar */}
+      <nav className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border">
+        <span className="text-xl sm:text-2xl font-bold text-primary">lvlup</span>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link href="/login" className="text-sm text-muted-foreground hover:text-primary transition-colors">
             Se connecter
           </Link>
           <Button asChild size="sm">
@@ -26,34 +28,36 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      <section className="flex flex-col items-center text-center px-6 py-24 gap-6">
-        <h1 className="text-4xl md:text-6xl font-bold max-w-2xl">
+      {/* Hero */}
+      <section className="flex flex-col items-center text-center px-4 sm:px-6 py-16 sm:py-24 gap-6">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold max-w-2xl leading-tight">
           Le compagnon de ton activité sportive
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300 max-w-xl">
-          Inscris-toi pour suivre ta pratique sportive quel que soit ton niveau !
+        <p className="text-base sm:text-lg text-muted-foreground max-w-xl px-2">
+          Suis ta pratique sportive, crée tes modèles d'entraînement et visualise ta progression — quel que soit ton niveau.
         </p>
-        <div className="flex gap-4">
-          <Button asChild size="lg">
+        <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-none sm:w-auto">
+          <Button asChild size="lg" className="w-full sm:w-auto">
             <Link href="/register">Je m'inscris, c'est gratuit !</Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
+          <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
             <Link href="/login">Je me connecte</Link>
           </Button>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-6 py-16 max-w-6xl mx-auto">
+      {/* Features */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 pb-16 max-w-6xl mx-auto w-full">
         {features.map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="flex flex-col items-center text-center gap-3 p-6 rounded-2xl border bg-white/50 dark:bg-white/5">
-            <Icon className="h-10 w-10 text-[#F9B023]" />
-            <h2 className="font-semibold">{title}</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{desc}</p>
+          <div key={title} className="flex flex-col items-center text-center gap-3 p-5 sm:p-6 rounded-2xl border border-border bg-background/50 backdrop-blur-sm">
+            <Icon className="h-9 w-9 sm:h-10 sm:w-10 text-primary shrink-0" />
+            <h2 className="font-semibold text-sm sm:text-base">{title}</h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">{desc}</p>
           </div>
         ))}
       </section>
 
-      <footer className="text-center py-8 text-sm text-gray-400">
+      <footer className="text-center py-6 sm:py-8 text-xs sm:text-sm text-muted-foreground border-t border-border">
         <p>© 2026 lvlup — Tous droits réservés</p>
       </footer>
     </main>

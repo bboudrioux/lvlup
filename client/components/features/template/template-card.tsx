@@ -27,7 +27,7 @@ export default function TemplateCard({ template, onDelete }: TemplateCardProps) 
           </div>
         </div>
         <div className="flex gap-2">
-          <Link href={`/templates/${template.id}`} className="text-gray-400 hover:text-[#F9B023]">
+          <Link href={`/templates/${template.id}`} className="text-gray-400 hover:text-primary">
             <Eye className="h-4 w-4" />
           </Link>
           <button onClick={() => onDelete(template.id)} className="text-gray-400 hover:text-red-500">

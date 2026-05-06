@@ -19,7 +19,7 @@ export default function Sidebar() {
   const { data: session } = useSession();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 md:left-0 md:top-0 md:w-20 md:h-full bg-white dark:bg-[#12322A] border-t md:border-t-0 md:border-r border-gray-200 dark:border-gray-700 flex md:flex-col items-center justify-around md:justify-start md:pt-8 md:gap-6 z-50">
+    <nav className="fixed bottom-0 left-0 right-0 md:left-0 md:top-0 md:w-20 md:h-full bg-card border-t md:border-t-0 md:border-r border-border flex md:flex-col items-center justify-around md:justify-start md:pt-8 md:gap-6 z-50">
       {navItems.map(({ href, icon: Icon, label }) => (
         <Link
           key={href}
@@ -27,8 +27,8 @@ export default function Sidebar() {
           className={cn(
             'flex flex-col items-center gap-1 p-2 rounded-lg transition-colors',
             pathname === href
-              ? 'text-[#F9B023]'
-              : 'text-gray-500 dark:text-gray-400 hover:text-[#F9B023]',
+              ? 'text-primary'
+              : 'text-gray-500 dark:text-gray-400 hover:text-primary',
           )}
           title={label}
         >

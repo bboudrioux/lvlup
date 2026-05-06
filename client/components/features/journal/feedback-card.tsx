@@ -14,7 +14,7 @@ const LABELS = { EASY: 'Facile', MEDIUM: 'Moyen', HARD: 'Difficile', TIRED: 'Fat
 
 export default function FeedbackCard({ feedback, onDelete }: FeedbackCardProps) {
   return (
-    <Card className="w-full border-[#F9B023]/30 bg-[#F9B023]/5">
+    <Card className="w-full border-primary/30 bg-primary/5">
       <CardContent className="p-4 flex flex-col gap-2">
         <div className="flex items-start justify-between">
           <div>

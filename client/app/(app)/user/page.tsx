@@ -38,8 +38,8 @@ export default function UserPage() {
     <section className="p-6 flex flex-col gap-6 max-w-xl">
       <h1 className="text-2xl font-bold">Mon profil</h1>
       {score !== undefined && (
-        <div className="bg-[#F9B023]/10 rounded-2xl p-4 text-center">
-          <p className="text-4xl font-bold text-[#F9B023]">{score}</p>
+        <div className="bg-primary/10 rounded-2xl p-4 text-center">
+          <p className="text-4xl font-bold text-primary">{score}</p>
           <p className="text-sm text-gray-500">points lvlup</p>
         </div>
       )}

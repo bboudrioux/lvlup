@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { addWeeks, subWeeks } from 'date-fns';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
@@ -11,12 +12,13 @@ import TrainingCard from '@/components/features/journal/training-card';
 import FeedbackCard from '@/components/features/journal/feedback-card';
 import TipsCard from '@/components/features/journal/tips-card';
 import TrainingForm from '@/components/features/journal/training-form';
-import { useTrainingsByDay, useTrainingInterval, useDeleteTraining } from '@/hooks/use-trainings';
+import { useTrainingsByDay, useTrainingInterval, useDeleteTraining, useMarkTrainingComplete } from '@/hooks/use-trainings';
 import { useFeedbacksByDay, useDeleteFeedback } from '@/hooks/use-feedbacks';
 import { useTips } from '@/hooks/use-tips';
 import { formatDate, formatDay, getDaysOfWeek } from '@/lib/utils';
 
 export default function JournalPage() {
+  const router = useRouter();
   const today = formatDate(new Date());
   const [selectedDay, setSelectedDay] = useState(today);
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -34,6 +36,7 @@ export default function JournalPage() {
   const { data: tips = [] } = useTips();
   const deleteTraining = useDeleteTraining();
   const deleteFeedback = useDeleteFeedback();
+  const markComplete = useMarkTrainingComplete();
 
   const datesWithTrainings = intervalDates.map(t => formatDate(new Date(t.date)));
   const tipsFiltered = trainings.length > 0
@@ -64,12 +67,17 @@ export default function JournalPage() {
     setSelectedDay(today);
   };
 
+  const handleComplete = async (id: number) => {
+    await markComplete.mutateAsync({ id, isCompleted: true });
+    toast.success('Activité validée !');
+  };
+
   return (
     <section className="flex flex-col lg:flex-row gap-6 p-6">
       <div className="flex-1 flex flex-col gap-4">
-        <div className="bg-[#F9B023]/10 dark:bg-[#F9B023]/5 rounded-2xl p-6">
+        <div className="bg-primary/10 rounded-2xl p-6">
           <h1 className="text-2xl font-bold">{day} {numb} {month}</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             {trainings.length === 0
               ? 'Aucun entraînement prévu — repos mérité !'
               : `${trainings.length} entraînement${trainings.length > 1 ? 's' : ''} prévu${trainings.length > 1 ? 's' : ''}`}
@@ -101,7 +109,7 @@ export default function JournalPage() {
                 await deleteTraining.mutateAsync(id);
                 toast.success('Entraînement supprimé');
               }}
-              onAddFeedback={() => {}}
+              onComplete={handleComplete}
             />
           </motion.div>
         ))}
@@ -124,6 +132,7 @@ export default function JournalPage() {
       </div>
 
       <TrainingForm
+        key={editingId ?? 'new'}
         open={formOpen}
         onClose={() => { setFormOpen(false); setEditingId(null); }}
         defaultDate={selectedDay}

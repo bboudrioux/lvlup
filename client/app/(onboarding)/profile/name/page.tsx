@@ -30,7 +30,7 @@ export default function NamePage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-6 gap-8">
       <div className="text-center">
-        <h1 className="text-3xl font-bold">Bienvenue sur <span className="text-[#F9B023]">lvlup</span></h1>
+        <h1 className="text-3xl font-bold">Bienvenue sur <span className="text-primary">lvlup</span></h1>
         <p className="text-gray-500 mt-2">Commençons par faire connaissance</p>
       </div>
       <form onSubmit={handleSubmit} className="w-full max-w-sm flex flex-col gap-4">

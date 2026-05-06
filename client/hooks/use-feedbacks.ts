@@ -36,6 +36,7 @@ export function useCreateFeedback() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['feedbacks'] });
       qc.invalidateQueries({ queryKey: ['trainings'] });
+      qc.invalidateQueries({ queryKey: ['recap'] });
     },
   });
 }
@@ -47,6 +48,7 @@ export function useDeleteFeedback() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['feedbacks'] });
       qc.invalidateQueries({ queryKey: ['trainings'] });
+      qc.invalidateQueries({ queryKey: ['recap'] });
     },
   });
 }

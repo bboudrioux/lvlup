@@ -76,3 +76,15 @@ export function useDeleteTraining() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['trainings'] }),
   });
 }
+
+export function useMarkTrainingComplete() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, isCompleted }: { id: number; isCompleted: boolean }) =>
+      apiClient.patch<Training>(`/trainings/${id}/complete`, { isCompleted }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['trainings'] });
+      qc.invalidateQueries({ queryKey: ['recap'] });
+    },
+  });
+}

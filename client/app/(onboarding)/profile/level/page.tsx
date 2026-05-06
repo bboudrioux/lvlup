@@ -45,8 +45,8 @@ export default function LevelPage() {
             className={cn(
               'w-full p-4 rounded-xl border text-left transition-all',
               level === value
-                ? 'border-[#F9B023] bg-[#F9B023]/10'
-                : 'border-gray-200 dark:border-gray-700 hover:border-[#F9B023]/50',
+                ? 'border-primary bg-primary/10'
+                : 'border-gray-200 dark:border-gray-700 hover:border-primary/50',
             )}
           >
             <p className="font-semibold">{label}</p>

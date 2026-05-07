@@ -26,8 +26,9 @@ async function main() {
     await prisma.sport.upsert({ where: { name }, update: {}, create: { name } });
   }
   console.log('Seeding tips...');
-  for (const tip of tips) {
-    await prisma.tip.create({ data: tip });
+  const existingTips = await prisma.tip.count();
+  if (existingTips === 0) {
+    await prisma.tip.createMany({ data: tips });
   }
   console.log('Seed complete.');
 }

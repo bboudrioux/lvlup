@@ -10,11 +10,11 @@ export class TemplatesController {
   @Get() @ApiOperation({ summary: 'Get user templates' })
   findAll(@CurrentUser() user: AuthUser) { return this.templates.findAll(user.id); }
   @Get(':id') @ApiOperation({ summary: 'Get template' })
-  findOne(@Param('id', ParseIntPipe) id: number) { return this.templates.findOne(id); }
+  findOne(@CurrentUser() user: AuthUser, @Param('id', ParseIntPipe) id: number) { return this.templates.findOne(id, user.id); }
   @Post() @ApiOperation({ summary: 'Create template' })
   create(@CurrentUser() user: AuthUser, @Body() dto: CreateTemplateDto) { return this.templates.create(user.id, dto); }
   @Patch(':id') @ApiOperation({ summary: 'Update template' })
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateTemplateDto) { return this.templates.update(id, dto); }
+  update(@CurrentUser() user: AuthUser, @Param('id', ParseIntPipe) id: number, @Body() dto: UpdateTemplateDto) { return this.templates.update(id, user.id, dto); }
   @Delete(':id') @ApiOperation({ summary: 'Delete template' })
-  delete(@Param('id', ParseIntPipe) id: number) { return this.templates.delete(id); }
+  delete(@CurrentUser() user: AuthUser, @Param('id', ParseIntPipe) id: number) { return this.templates.delete(id, user.id); }
 }

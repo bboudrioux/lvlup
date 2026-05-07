@@ -8,11 +8,11 @@ import { CreateFeedbackDto, UpdateFeedbackDto } from './dto/feedbacks.dto';
 export class FeedbacksController {
   constructor(private feedbacks: FeedbacksService) {}
   @Post() @ApiOperation({ summary: 'Create feedback + mark training complete' })
-  create(@Body() dto: CreateFeedbackDto) { return this.feedbacks.create(dto); }
+  create(@CurrentUser() user: AuthUser, @Body() dto: CreateFeedbackDto) { return this.feedbacks.create(dto, user.id); }
   @Get('day/:day') @ApiOperation({ summary: 'Feedbacks for day' })
   findByDay(@CurrentUser() user: AuthUser, @Param('day') day: string) { return this.feedbacks.findByDay(user.id, day); }
   @Patch(':id') @ApiOperation({ summary: 'Update feedback' })
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFeedbackDto) { return this.feedbacks.update(id, dto); }
+  update(@CurrentUser() user: AuthUser, @Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFeedbackDto) { return this.feedbacks.update(id, user.id, dto); }
   @Delete(':id') @ApiOperation({ summary: 'Delete feedback + mark training incomplete' })
-  delete(@Param('id', ParseIntPipe) id: number) { return this.feedbacks.delete(id); }
+  delete(@CurrentUser() user: AuthUser, @Param('id', ParseIntPipe) id: number) { return this.feedbacks.delete(id, user.id); }
 }

@@ -14,23 +14,25 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - lvlup-network
 
   server:
     build:
       context: ./server
       target: builder
-    command: npm run dev
+    command: sh -c "npx prisma migrate deploy && npx ts-node prisma/seed.ts && npm run dev"
     working_dir: /app
     volumes:
       - ./server:/app
-      - /app/node_modules
+      - server_node_modules:/app/node_modules
     ports:
       - "3001:3001"
     environment:
       DATABASE_URL: postgresql://lvlup:lvlup@db:5432/lvlup
       JWT_PRIVATE_KEY_BASE64: ${JWT_PRIVATE_KEY_BASE64}
       JWT_PUBLIC_KEY_BASE64: ${JWT_PUBLIC_KEY_BASE64}
-      APP_GROQ: ${APP_GROQ}
+      GROQ_API_KEY: ${APP_GROQ}
     depends_on:
       db:
         condition: service_healthy
@@ -45,15 +47,15 @@ services:
     working_dir: /app
     volumes:
       - ./client:/app
-      - /app/node_modules
-      - /app/.next
+      - client_node_modules:/app/node_modules
+      - client_next:/app/.next
     ports:
       - "3000:3000"
     environment:
       NEXTAUTH_URL: http://localhost:3000
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
       API_URL: http://server:3001
-      NEXT_PUBLIC_API_URL: http://server:3001
+      NEXT_PUBLIC_API_URL: http://localhost:3001
     depends_on:
       - server
     networks:
@@ -61,6 +63,9 @@ services:
 
 volumes:
   pgdata:
+  server_node_modules:
+  client_node_modules:
+  client_next:
 
 networks:
   lvlup-network:

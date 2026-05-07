@@ -19,12 +19,19 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    const result = await signIn('credentials', { email, password, redirect: false });
-    setLoading(false);
-    if (result?.ok) {
-      router.push('/journal');
-    } else {
-      toast.error('Email ou mot de passe incorrect');
+    try {
+      const result = await signIn('credentials', { email, password, redirect: false });
+      if (result?.ok && !result?.error) {
+        router.push('/journal');
+      } else if (result?.error === 'CredentialsSignin') {
+        toast.error('Email ou mot de passe incorrect');
+      } else {
+        toast.error('Une erreur est survenue, veuillez réessayer');
+      }
+    } catch {
+      toast.error('Une erreur est survenue, veuillez réessayer');
+    } finally {
+      setLoading(false);
     }
   };
 

@@ -36,8 +36,12 @@ export default function TemplatesPage() {
             <TemplateCard
               template={template}
               onDelete={async id => {
-                await deleteTemplate.mutateAsync(id);
-                toast.success('Modèle supprimé');
+                try {
+                  await deleteTemplate.mutateAsync(id);
+                  toast.success('Modèle supprimé');
+                } catch {
+                  toast.error('Une erreur est survenue');
+                }
               }}
             />
           </motion.div>

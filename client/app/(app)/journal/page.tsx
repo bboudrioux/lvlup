@@ -68,8 +68,12 @@ export default function JournalPage() {
   };
 
   const handleComplete = async (id: number) => {
-    await markComplete.mutateAsync({ id, isCompleted: true });
-    toast.success('Activité validée !');
+    try {
+      await markComplete.mutateAsync({ id, isCompleted: true });
+      toast.success('Activité validée !');
+    } catch {
+      toast.error('Une erreur est survenue');
+    }
   };
 
   return (
@@ -93,8 +97,12 @@ export default function JournalPage() {
             <FeedbackCard
               feedback={fb}
               onDelete={async id => {
-                await deleteFeedback.mutateAsync(id);
-                toast.success('Feedback supprimé');
+                try {
+                  await deleteFeedback.mutateAsync(id);
+                  toast.success('Feedback supprimé');
+                } catch {
+                  toast.error('Une erreur est survenue');
+                }
               }}
             />
           </motion.div>
@@ -106,8 +114,12 @@ export default function JournalPage() {
               training={training}
               onEdit={id => { setEditingId(id); setFormOpen(true); }}
               onDelete={async id => {
-                await deleteTraining.mutateAsync(id);
-                toast.success('Entraînement supprimé');
+                try {
+                  await deleteTraining.mutateAsync(id);
+                  toast.success('Entraînement supprimé');
+                } catch {
+                  toast.error('Une erreur est survenue');
+                }
               }}
               onComplete={handleComplete}
             />

@@ -54,7 +54,7 @@ export default function UserPage() {
         <p className="font-semibold mb-2">Mes sports</p>
         <div className="flex flex-wrap gap-2">
           {userSports?.map(({ sport }) => (
-            <Badge key={sport.id} className="flex items-center gap-1 cursor-pointer" onClick={() => removeSport.mutate(sport.id)}>
+            <Badge key={sport.id} className="flex items-center gap-1 cursor-pointer" onClick={() => removeSport.mutate(sport.id, { onError: () => toast.error('Une erreur est survenue') })}>
               {sport.name} ✕
             </Badge>
           ))}

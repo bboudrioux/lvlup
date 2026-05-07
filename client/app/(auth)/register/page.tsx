@@ -27,7 +27,7 @@ export default function RegisterPage() {
     try {
       await apiClient.post('/auth/register', { email, password });
       const result = await signIn('credentials', { email, password, redirect: false });
-      if (result?.ok) router.push('/profile/name');
+      if (result?.ok && !result?.error) router.push('/profile/name');
       else toast.error('Erreur lors de la connexion automatique');
     } catch {
       toast.error('Cet email est déjà utilisé');
